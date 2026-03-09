@@ -1,4 +1,4 @@
-import React from 'react'
+import ListItems from "./components/ListItems";
 
 const App = () => {
   const [items, setItems] = useState([]);
@@ -34,6 +34,7 @@ const App = () => {
           Add
         </button>
       </form>
+      <ListItems items={items} />
     </div>
   );
 }

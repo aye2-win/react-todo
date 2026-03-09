@@ -1,10 +1,16 @@
-import React from 'react'
 
-const ListItems = () => {
+const ListItems = ({ items }) => {
   return (
-    <div>
-      List
-    </div>
+      <ul className="w-80">
+          {items.map((item) => (
+              <li
+                  key={item.key}
+                  className="flex justify-between bg-white p-2 mb-2 rounded shadow"
+              >
+                  {item.text}
+              </li>
+          ))}
+      </ul>
   )
 }
 
