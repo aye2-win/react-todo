@@ -1,14 +1,12 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from 'react'
 
-function App() {
+const App = () => {
+  const [items, setItems] = useState([]);
+  const [currentItem, setCurrentItem] = useState({ text: "", key: "" });
+
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-      <h1 className="text-3xl font-bold">
-        React Todo App
-      </h1>
+    <div className="min-h-screen bg-gray-100 flex flex-col items-center justify-start pt-10">
+      <h1 className="text-3xl font-bold mb-6">React Todo App</h1>
     </div>
   );
 }
