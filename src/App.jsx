@@ -1,3 +1,4 @@
+import { useState } from "react";
 import ListItems from "./components/ListItems";
 
 const App = () => {
@@ -15,6 +16,11 @@ const App = () => {
       setCurrentItem({ text: "", key: "" });
     }
     };
+
+  const deleteItem = (key) => {
+    const filteredItems = items.filter((item) => item.key !== key);
+    setItems(filteredItems);
+  };
 
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col items-center justify-start pt-10">
@@ -34,7 +40,7 @@ const App = () => {
           Add
         </button>
       </form>
-      <ListItems items={items} />
+      <ListItems items={items} deleteItem={deleteItem} />
     </div>
   );
 }
