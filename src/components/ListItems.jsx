@@ -1,4 +1,4 @@
-
+import { useState } from "react";
 const ListItems = ({ items, deleteItem, setUpdate }) => {
     const [editingKey, setEditingKey] = useState(null);
     const [editingText, setEditingText] = useState("");
@@ -15,22 +15,25 @@ const ListItems = ({ items, deleteItem, setUpdate }) => {
     };
 
     return (
-        <ul className="w-80">
+        <ul className="space-y-2">
+
             {items.map((item) => (
                 <li
                     key={item.key}
-                    className="flex justify-between items-center bg-white p-2 mb-2 rounded shadow"
+                    className="flex justify-between items-center bg-gray-50 border px-3 py-2 rounded"
                 >
+
                     {editingKey === item.key ? (
                         <>
                             <input
                                 value={editingText}
                                 onChange={(e) => setEditingText(e.target.value)}
-                                className="border border-gray-300 rounded px-2 py-1 flex-1 mr-2"
+                                className="border px-2 py-1 rounded flex-1 mr-2"
                             />
+
                             <button
                                 onClick={() => saveEdit(item.key)}
-                                className="bg-green-500 text-white px-2 py-1 rounded hover:bg-green-600"
+                                className="text-green-600 font-semibold"
                             >
                                 Save
                             </button>
@@ -38,24 +41,30 @@ const ListItems = ({ items, deleteItem, setUpdate }) => {
                     ) : (
                         <>
                             <span>{item.text}</span>
-                            <div className="flex gap-2">
+
+                            <div className="flex gap-3 text-sm">
+
                                 <button
                                     onClick={() => startEdit(item)}
-                                    className="text-blue-500 hover:text-blue-700 font-bold"
+                                    className="text-blue-500 hover:text-blue-700"
                                 >
                                     Edit
                                 </button>
+
                                 <button
                                     onClick={() => deleteItem(item.key)}
-                                    className="text-red-500 hover:text-red-700 font-bold"
+                                    className="text-red-500 hover:text-red-700"
                                 >
-                                    X
+                                    Delete
                                 </button>
+
                             </div>
                         </>
                     )}
+
                 </li>
             ))}
+
         </ul>
     );
 }
