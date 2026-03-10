@@ -22,6 +22,16 @@ const App = () => {
     setItems(filteredItems);
   };
 
+  const setUpdate = (text, key) => {
+    const updatedItems = items.map((item) => {
+      if (item.key === key) {
+        return { ...item, text: text };
+      }
+      return item;
+    });
+    setItems(updatedItems);
+  };
+
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col items-center justify-start pt-10">
       <h1 className="text-3xl font-bold mb-6">React Todo App</h1>
@@ -40,7 +50,7 @@ const App = () => {
           Add
         </button>
       </form>
-      <ListItems items={items} deleteItem={deleteItem} />
+      <ListItems items={items} deleteItem={deleteItem} setUpdate={setUpdate} />
     </div>
   );
 }
